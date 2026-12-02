@@ -1,13 +1,11 @@
 const mongoose = require('mongoose');
 mongoose.connect('mongodb://127.0.0.1:27017/testMongooseGnome2026');
 
-var schema = mongoose.Schema({ name: String });
+var Gnome = require('./models/gnome.js').Gnome;
 
-schema.methods.forestCall = function () {
-  console.log(this.name + ' подал голос из леса');
-};
+var gnome = new Gnome({
+  title: 'Гном',
+  nick: 'gnome'
+});
 
-const Gnome = mongoose.model('Gnome', schema);
-
-const littleGnome = new Gnome({ name: 'Шустрик' });
-littleGnome.save().then(() => littleGnome.forestCall());
+gnome.save().then(() => console.log('Сохранено в модель Gnome'));
