@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= blocks.title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/">Главная</a> |
+        <a href="/gnome">Гном</a> |
+        <a href="/fat">Толстячок</a> |
+        <a href="/frog">Жаба</a>
+      </nav>
+      <hr />
+    </header>
+    <main>
+      <%- body -%>
+    </main>
+    <footer>
+      <hr />
+      <p>Gnome Show • Проект на Node.js, Express и EJS</p>
+    </footer>
+  </body>
+</html>
