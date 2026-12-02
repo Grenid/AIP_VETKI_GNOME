@@ -6,11 +6,11 @@ var logger = require('morgan');
 var engine = require('ejs-locals');
 var mongoose = require('mongoose');
 mongoose.connect('mongodb://127.0.0.1:27017/gnome2026');
+var session = require('express-session');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var gnomesRouter = require('./routes/gnomes');
-
 
 var app = express();
 
@@ -24,6 +24,14 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+app.use(session({
+  secret: 'GnomeShow',
+  cookie: { maxAge: 60 * 1000 },
+  proxy: true,
+  resave: true,
+  saveUninitialized: true
+}));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
