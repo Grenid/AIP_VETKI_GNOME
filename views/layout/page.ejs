@@ -7,18 +7,32 @@
   </head>
   <body>
     <header>
-      <nav>
-        <a href="/">Главная</a> |
-        <a href="/gnome">Гном</a> |
-        <a href="/fat">Толстячок</a> |
-        <a href="/frog">Жаба</a>
+      <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="/">Gnome Show</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link" href="/gnome">Гном</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/fat">Толстячок</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/frog">Жаба</a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </nav>
-      <hr />
     </header>
-    <main>
+    <main class="container mt-4">
       <%- body -%>
     </main>
-    <footer>
+    <footer class="container mt-5">
       <hr />
       <p>Gnome Show • Проект на Node.js, Express и EJS</p>
     </footer>
