@@ -4,3 +4,6 @@
 <h1><%= title %></h1>
 <img src="<%= picture %>" alt="<%= title %>" style="max-width: 480px; height: auto;" />
 <h4>Несколько слов о нашем герое: <%= desc %></h4>
+<% if (typeof counter !== 'undefined') { %>
+  <p class="text-muted">Счётчик сессии (главная): <%= counter %></p>
+<% } %>

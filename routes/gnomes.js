@@ -18,7 +18,8 @@ router.get('/:nick', async function(req, res, next) {
   res.render('gnome', {
     title: gnome.title,
     picture: gnome.avatar,
-    desc: gnome.desc
+    desc: gnome.desc,
+    counter: req.session.counter
   });
 });
 
