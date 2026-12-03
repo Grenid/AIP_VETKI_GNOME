@@ -21,5 +21,12 @@
         <input class="btn btn-primary" type="submit" value="Войти" />
       </div>
     </div>
+    <% if (error) { %>
+      <div class="mb-3 row">
+        <div class="col-sm-5 offset-sm-2">
+          <div class="alert alert-danger"><%= error %></div>
+        </div>
+      </div>
+    <% } %>
   </form>
 </div>
